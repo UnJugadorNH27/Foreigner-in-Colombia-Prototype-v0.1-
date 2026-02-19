@@ -1,0 +1,99 @@
+s=float(20)
+d=20000000
+f=41
+#enemigo 1
+def enemigo1():
+    return"enemigo1"
+def enemigo1s():
+    es=2
+    return es
+def enemigo1d():
+    ed=2000000
+    return ed
+def enemigo1f():
+    ef=40
+    return ef
+def CV1s():
+    a=s-enemigo1s()
+    return a
+def CV1d():
+    a=d-enemigo1d()
+    return a 
+def CV1f():
+    a=f+5
+    return a
+#enemigo 2
+def enemigo2():
+    return"enemigo2"
+def enemigo2s():
+    es=1
+    return es
+def enemigo2d():
+    ed=1000000
+    return ed
+def enemigo2f():
+    ef=29
+    return ef
+def CV2s():
+    a=s-enemigo2s()
+    return a
+def CV2d():
+    a=d-enemigo2d()
+    return a 
+#decision
+def decision():
+    x=str(input("I/O: "))
+    y="I" in x
+    return y
+#puerta1
+def puerta1():
+    print ("Enemigo 1 aparece, ¿qué haras?")
+    y=decision()
+    if  y==True and f<enemigo1f():
+        print(enemigo1())
+        CV1s()
+        CV1d()
+        print ("perdiste", enemigo1s(),"de vida, posees ahora",CV1s())
+        print ("perdiste", enemigo1d(),"de dinero, posees ahora", CV1d())
+        return "sales de lugar mal herido y con menos dinero"
+    elif y==True and f>=enemigo1f():
+        CV1f()
+        print("Derrotaste al enemigo")
+        return "puedes continuar"
+    elif y==False:
+        print("Decides correrte")
+        return "sales ileso"
+p1=puerta1()
+if p1=="sales de lugar mal herido y con menos dinero":
+    s=CV1s()
+    d=CV1d()
+elif p1=="puedes continuar":
+    f=CV1f()
+    print("siguiente puerta")
+print(p1)
+print("Salud: ", s,", Dinero: ", d,"y Fuerza: ", f)
+#puerta2
+def puerta2():
+    print ("Enemigo 2 aparece, ¿qué haras?")
+    y=decision()
+    if  y==True and f<enemigo2f():
+        print(enemigo1())
+        CV2s()
+        CV2d()
+        print ("perdiste", enemigo2s(),"de vida, posees ahora",CV2s())
+        print ("perdiste", enemigo2d(),"de dinero, posees ahora", CV2d())
+        return "sales de lugar mal herido y con menos dinero"
+    elif y==True and f>=enemigo2f():
+        print("Derrotaste al enemigo")
+        return "puedes continuar"
+    elif y==False:
+        print("Decides correrte")
+        return "sales ileso"
+p2=puerta2()
+if p2=="sales de lugar mal herido y con menos dinero":
+    s=CV2s()
+    d=CV2d()
+elif p2=="puedes continuar":
+      print("siguiente puerta")
+print(p2)
+print("Salud: ", s,", Dinero: ", d,"y Fuerza: ", f)
